@@ -7,6 +7,7 @@ const GROQ_URL: &str = "https://api.groq.com/openai/v1/chat/completions";
 mod config_helpers {
     use std::env;
 
+    // ?Result should return an Error not a string
     pub fn grab_env(name: &str) -> Result<String, String> {
         env::var(name).map_err(|e| format!("{name}: {e}"))
     }
